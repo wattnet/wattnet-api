@@ -17,6 +17,14 @@ def test_favicon_returns_200(client) -> None:
     assert r.status_code == 200
 
 
+def test_root_is_the_mcp_landing_page(client) -> None:
+    """GET / is the page of the MCP interface, with the link to its guide."""
+    r = client.get("/")
+    assert r.status_code == 200
+    assert r.headers["content-type"].startswith("text/html")
+    assert "https://docs.wattnet.eu/user-guide/mcp/mcp-interface/" in r.text
+
+
 def test_main_calls_uvicorn_run() -> None:
     """main() must invoke uvicorn.run once.
 

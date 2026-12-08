@@ -261,6 +261,12 @@ async def _lifespan(_: FastAPI) -> AsyncIterator[None]:
 versioned_app.router.lifespan_context = _lifespan
 
 
+@versioned_app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
+def mcp_landing() -> FileResponse:
+    """Landing page of mcp.wattnet.eu (the gateway only serves / on that host)."""
+    return FileResponse(_API_DIR / "static" / "mcp.html")
+
+
 @versioned_app.get("/favicon.ico", include_in_schema=False)
 def favicon() -> FileResponse:
     """Route for favicon.ico."""

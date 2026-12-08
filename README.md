@@ -235,7 +235,7 @@ curl -s http://localhost:8000/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-Without `WATTNET_API_ACCESS_POLICY_PATH` the tiers are not checked, as in REST. With it, send `-H 'X-Wattnet-Tier: <tier>'`. To deploy `mcp.wattnet.eu`, add a route for that host to the gateway, with the same upstream and the same plugins as `api.wattnet.eu` and the path unchanged; it needs no new container and no new setting. Limit the route to `/mcp`, so that the REST endpoints are not served under the MCP host.
+Without `WATTNET_API_ACCESS_POLICY_PATH` the tiers are not checked, as in REST. With it, send `-H 'X-Wattnet-Tier: <tier>'`. To deploy `mcp.wattnet.eu`, add a route for that host to the gateway, with the same upstream and the same plugins as `api.wattnet.eu` and the path unchanged; it needs no new container and no new setting. Limit the route to `/mcp`, so that the REST endpoints are not served under the MCP host. The application also serves a static landing page of the MCP interface at `/` (`wattnet/api/static/mcp.html`): route `GET /` of that host to it, with no token.
 
 ## Interactive API Documentation
 
